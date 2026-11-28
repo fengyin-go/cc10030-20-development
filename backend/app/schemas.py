@@ -29,3 +29,18 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 动作附带的业务参数（如保养验收关联的检验证据批次与分项）。
+    values: dict[str, Any] = Field(default_factory=dict)
+
+
+class BatchConfirmPayload(BaseModel):
+    """按证据批量确认船舶检验：一次多选的复检分项保存为一个检验证据批次。"""
+    inspection_ids: list[int] = Field(default_factory=list)
+    remark: str | None = None
+
+
+class PackageItemPayload(BaseModel):
+    """复检包内对单个分项执行收件动作。"""
+    action: str
+    remark: str | None = None
+    evidence_name: str | None = None

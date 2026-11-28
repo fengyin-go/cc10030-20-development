@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import inspect
 import io
 from typing import Any
 
@@ -94,5 +95,11 @@ def create_entry(module: str, payload: EntryPayload) -> ActionResult:
 @router.post("/{module}/{entry_id}/actions", response_model=ActionResult)
 def run_action(module: str, entry_id: int, payload: ActionPayload) -> ActionResult:
     service = require_service(module)
-    entry, message = service.run_action(entry_id, payload.action.strip())
+    signature = inspect.signature(service.run_action)
+    if "values" in signature.parameters:
+        # 扩展了动作参数的模块（如船舶保养的申请验收需要携带批次与分项）
+        entry, message = service.run_action(entry_id, payload.action.strip(), payload.values)
+    else:
+        # 未扩展动作参数的模块仍走通用单动作骨架
+        entry, message = service.run_action(entry_id, payload.action.strip())
     return ActionResult(ok=entry is not None, message=message, entry=entry)

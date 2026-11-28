@@ -13,6 +13,7 @@ from app.services.container import ContainerService
 from app.services.weather_alert import WeatherAlertService
 from app.services.accident_log import AccidentLogService
 from app.services.inspection import InspectionService
+from app.services.inspection_package import InspectionPackageService
 from app.services.clearance import ClearanceService
 from app.services.charter import CharterService
 from app.services.berth import BerthService
@@ -35,6 +36,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "weather_alert": WeatherAlertService(),
     "accident_log": AccidentLogService(),
     "inspection": InspectionService(),
+    "inspection_package": InspectionPackageService(),
     "clearance": ClearanceService(),
     "charter": CharterService(),
     "berth": BerthService(),
